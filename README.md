@@ -4,6 +4,17 @@ This repository demonstrates a **single-user business management system**. One p
 
 The project is intended as a learning reference for developers building small business tools with an owner-controlled access model.
 
+> **Security warning — educational examples only.** The PHP snippets below are intentionally simplified and are not safe to deploy unchanged. The signup example builds SQL from request values, HTML messages are echoed without consistent output escaping, and the first-account-only check can race if two signup requests arrive at once. The dashboard example also prints the session username directly. Before adapting these examples for a real application:
+>
+> - Use prepared statements for every database query that includes request or session data.
+> - Escape all dynamic HTML with `htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`.
+> - Enforce authentication and administrator authorization on every protected server-side route.
+> - Add CSRF protection, login rate limiting, secure session-cookie settings, and session ID regeneration after login.
+> - Create the initial administrator through a controlled setup step, then disable public registration; enforce the single-admin rule with database constraints or a transaction.
+> - Load database credentials from the server environment, not committed PHP files.
+>
+> Treat the code as a teaching sketch, not a production-ready application.
+
 ## Access model
 
 - The first account is the primary administrator.
